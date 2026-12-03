@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAFUME — Your Scent. Your Story.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --soft: #EFECE6;
+      --ink: #191817;
+      --muted: #6E6860;
+      --gold: #A98650;
+      --line: #E3DDD2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+
+    .logo-box { display: flex; align-items: center; gap: 10px; }
+    .logo-box img { height: 46px; width: 46px; object-fit: cover; border-radius: 50%; }
+    .logo-box span { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; letter-spacing: 0.22em; }
+
+    .nav { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+
+    .cart-btn {
+      background: var(--ink); color: #fff; border: none;
+      padding: 9px 16px; border-radius: 6px; font-size: 0.85rem; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 90px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FBF9F5 0%, #EFECE6 100%);
+    }
+
+    .eyebrow { font-size: 0.75rem; letter-spacing: 0.28em; color: var(--gold); margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; }
+    .slogan { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--muted); margin: 10px 0 26px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 6px;
+      border: none; font-size: 0.88rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+    .btn:hover { opacity: 0.88; }
+
+    /* Sections & Grid */
+    .section { padding: 68px 0; }
+    .section-soft { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 24px;
+    }
+    .sec-head h2 { font-size: 2.1rem; }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 7px 15px; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--surface); font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .search-input {
+      padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--surface); font-size: 0.85rem; min-width: 240px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card-img-wrap { position: relative; }
+    .card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .badge-gender {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(25, 24, 23, 0.78); color: #fff;
+      font-size: 0.68rem; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.06em;
+    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .card-brand { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .card-title { font-size: 1.3rem; }
+    .card-notes { font-size: 0.78rem; color: var(--muted); }
+    .card-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-foot select { padding: 5px 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg); font-size: 0.82rem; }
+
+    .load-more-wrap { text-align: center; margin-top: 34px; }
+
+    /* Studio */
+    .studio-box { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: start; }
+    .notes-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .note-chip {
+      padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--surface); font-size: 0.82rem; cursor: pointer;
+    }
+    .note-chip.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .slider-row { display: grid; grid-template-columns: 100px 1fr 48px; gap: 10px; align-items: center; margin-top: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .row-2 input, .row-2 select { padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+
+    .preview-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 28px; text-align: center;
+    }
+    .preview-card small { letter-spacing: 0.2em; color: var(--gold); font-size: 0.72rem; }
+    .preview-card h3 { font-size: 1.8rem; margin: 8px 0; }
+    .preview-price { font-size: 1.4rem; font-weight: 600; margin: 18px 0; }
+
+    /* Modal & Footer */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: var(--surface); width: 100%; max-width: 440px;
+      border-radius: 10px; padding: 22px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal-head, .modal-foot { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head { padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .modal-head button { background: none; border: none; font-size: 1.1rem; cursor: pointer; }
+    .modal-foot { padding-top: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
+
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .cart-row button { background: none; border: none; color: #b42318; cursor: pointer; }
+
+    .footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-links { display: flex; gap: 18px; }
+
+    @media (max-width: 780px) {
+      .studio-box, .row-2 { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="#top" class="logo-box">
+        <img src="logo.jpeg" alt="LAFUME" onerror="this.style.display='none'" />
+        <span>LAFUME</span>
+      </a>
+      <nav class="nav">
+        <a href="#catalog">Ətirlər</a>
+        <a href="#studio">Öz Ətirini Yarat</a>
+        <a href="#contact">Əlaqə</a>
+      </nav>
+      <button class="cart-btn" id="open-cart">Səbət (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <p class="eyebrow">L'ART DU PARFUM</p>
+      <h1>Discover Your Signature Scent</h1>
+      <p class="slogan">“Your Scent. Your Story.”</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-dark">İndi kəşf et</a>
+        <a href="#studio" class="btn btn-gold">Öz Ətirini Yarat</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kataloq -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Seçilmiş Kolleksiya</h2>
+          <p class="muted" id="catalog-counter">Ümumi 45 ətir mövcuddur</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="tabs" id="gender-tabs">
+          <button class="tab active" data-gender="all">Hamısı (45)</button>
+          <button class="tab" data-gender="women">Qadın (15)</button>
+          <button class="tab" data-gender="men">Kişi (15)</button>
+          <button class="tab" data-gender="unisex">Unisex (15)</button>
+        </div>
+        <input type="text" class="search-input" id="search-input" placeholder="Ətir, brend və ya not axtar..." />
+      </div>
+
+      <div class="grid" id="perfume-grid"></div>
+
+      <div class="load-more-wrap" id="load-more-wrap">
+        <button class="btn btn-outline" id="load-more-btn">Daha çox göstər</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Create Your Own Perfume -->
+  <section class="section section-soft" id="studio">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Create Your Own Perfume</h2>
+          <p class="muted">Notları seçin, faizləri 100%-ə tamamlayın və ad verin</p>
+        </div>
+      </div>
+
+      <div class="studio-box">
+        <div>
+          <h4>1. Notlar (maks. 4)</h4>
+          <div class="notes-list" id="notes-list"></div>
+
+          <h4 style="margin-top:20px;">2. Nisbətlər (Cəm: <span id="pct-sum">100</span>%)</h4>
+          <div id="blend-sliders"></div>
+
+          <h4 style="margin-top:20px;">3. Həcm və Ətrin Adı</h4>
+          <div class="row-2">
+            <select id="custom-vol">
+              <option value="30 ml" data-price="135">30 ml — 135 ₼</option>
+              <option value="50 ml" data-price="185" selected>50 ml — 185 ₼</option>
+              <option value="100 ml" data-price="265">100 ml — 265 ₼</option>
+            </select>
+            <input type="text" id="custom-name" value="My Secret" placeholder="Ətirin adı..." />
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <small>LAFUME BESPOKE</small>
+          <h3 id="preview-title">My Secret</h3>
+          <p id="preview-notes" class="muted"></p>
+          <div class="preview-price"><span id="preview-price">185</span> ₼</div>
+          <button class="btn btn-gold" id="add-custom-cart" style="width:100%;">Bu Ətiri Səbətə At</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Əlaqə & Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div><strong>LAFUME</strong> — Your Scent. Your Story.</div>
+      <div class="footer-links">
+        <a href="https://wa.me/994501234567" target="_blank">WhatsApp</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <span>info@lafume.az</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Səbət Modalı -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Səbət</h3>
+        <button id="close-cart">✕</button>
+      </div>
+      <div id="cart-list"></div>
+      <div class="modal-foot">
+        <div>Cəmi: <strong id="cart-total">0</strong> ₼</div>
+        <button class="btn btn-dark" id="checkout-btn">Sifariş Et (Demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PERFUMES = [
+      // QADIN (15 ətir)
+      { id: 1, name: "Jadore", brand: "Dior", gender: "women", notes: "Yasəmən · Oud · Pralin", img: "https://cdn.insales-shop.ru/r/V1TesRwZinQ/rs:fit:570:570:1/q:80/plain/images/products/1/2039/408561655/72292christian-dior-j-adore-500x500.jpg@jpg", prices: { "30 ml": 150, "50 ml": 220, "100 ml": 320 } },
+      { id: 2, name: "Libre Élixir", brand: "YSL", gender: "women", notes: "Lavanda · Portağal çiçəyi · Vanil", img:"https://laparfumerie.az/image/cache/catalog/YSL/aq-550x550-800x1096.jpg", prices: { "30 ml": 175, "50 ml": 245, "100 ml": 335 } },
+      { id: 3, name: "Coco Mademoiselle Intense", brand: "Chanel", gender: "women", notes: "Portağal · Paçuli · Tonka paxlası", img:"https://www.parfumshop.az/frontend/uploads/products/867-chanel-coco-mademoiselle-1.webp", prices: { "30 ml": 195, "50 ml": 285, "100 ml": 395 } },
+      { id: 4, name: "Delina Exclusif", brand: "Parfums de Marly", gender: "women", notes: "Liçi · Türk qızılgülü · Buxur", img: "https://www.parfumshop.az/frontend/uploads/products/584-parfums-de-marly-delina-exclusif-1.webp", prices: { "30 ml": 240, "50 ml": 350, "100 ml": 490 } },
+      { id: 5, name: "Miss Dior Blooming", brand: "Dior", gender: "women", notes: "Pion · Dəməşq qızılgülü · Ağ müşk", img: "https://strgimgr.b-cdn.net/sized/840/295076-5a21da877e76c5a4e3db00df4de3d769.jpg?width=384&height=384&quality=90", prices: { "30 ml": 165, "50 ml": 235, "100 ml": 325 } },
+      { id: 6, name: "Black Opium Over Red", brand: "YSL", gender: "women", notes: "Albalı · Qəhvə · Madaqaskar vanili", img: "https://www.parfumshop.az/frontend/uploads/products/165-yves-saint-laurent-black-opium-over-red-1.webp", prices: { "30 ml": 170, "50 ml": 240, "100 ml": 330 } },
+      { id: 7, name: "Good Girl Blush", brand: "Carolina Herrera", gender: "women", notes: "Berqamot · Pion · İlanq-ilanq", img: "https://www.parfumshop.az/frontend/uploads/products/226-carolina-herrera-good-girl-blush-1.webp", prices: { "30 ml": 160, "50 ml": 230, "100 ml": 315 } },
+      { id: 8, name: "La Vie Est Belle Iris", brand: "Lancôme", gender: "women", notes: "İris · Əncir · Şəkərli badam", img: "https://www.parfumshop.az/frontend/uploads/products/795-lancome-la-vie-est-belle-1.webp", prices: { "30 ml": 165, "50 ml": 235, "100 ml": 320 } },
+      { id: 9, name: "My Way", brand: "Giorgio Armani", gender: "women", notes: "Armud · Tuberoza · Ağ müşk", img:"https://www.parfumshop.az/frontend/uploads/products/553-giorgio-armani-my-way-1.webp", prices: { "30 ml": 160, "50 ml": 225, "100 ml": 310 } },
+      { id: 10, name: "Paradoxe Intense", brand: "Prada", gender: "women", notes: "Neroli · Yasəmən · Ənbər", img:"https://www.parfumshop.az/frontend/uploads/products/288-prada-paradoxe-intense-1.webp", prices: { "30 ml": 175, "50 ml": 250, "100 ml": 340 } },
+      { id: 11, name: "Valaya", brand: "Parfums de Marly", gender: "women", notes: "Ağ şaftalı · Aldehidlər · Müşk", img:"https://www.parfumshop.az/frontend/uploads/products/143-parfums-de-marly-valaya-exclusif-1.webp", prices: { "30 ml": 235, "50 ml": 340, "100 ml": 475 } },
+      { id: 12, name: "Goddess", brand: "Burberry", gender: "women", notes: "Üçlü vanil · Lavanda · Kakao", img:"https://www.parfumshop.az/frontend/uploads/products/310-burberry-goddess-edp-1.webp", prices: { "30 ml": 165, "50 ml": 230, "100 ml": 315 } },
+      { id: 13, name: "J'adore L'Or", brand: "Dior", gender: "women", notes: "Portağal çiçəyi · Yasəmən · Qızılgül", img:"https://www.parfumshop.az/frontend/uploads/products/-christian-dior-jadore-lor-2023-1.webp", prices: { "30 ml": 195, "50 ml": 280, "100 ml": 385 } },
+      { id: 14, name: "Mon Guerlain Sparkling", brand: "Guerlain", gender: "women", notes: "Lavanda · Vanil · Səndəl ağacı", img:"https://www.parfumshop.az/frontend/uploads/products/434-guerlain-mon-guerlain-l-1.webp", prices: { "30 ml": 160, "50 ml": 225, "100 ml": 310 } },
+      { id: 15, name: "La Bomba Intensa", brand: "Carolina Herrera", gender: "women", notes: "Süd · Ağ çiçəklər · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/-carolina-herrera-la-bomba-intensa-1.webp", prices: { "30 ml": 215, "50 ml": 310, "100 ml": 430 } },
+
+      // KİŞİ (15 ətir)
+      { id: 16, name: "Bleu Parfum", brand: "Chanel", gender: "men", notes: "Limon qabığı · Sidr · Səndəl ağacı", img:"https://www.parfumshop.az/frontend/uploads/products/1336-chanel-bleu-de-chanel-1.webp", prices: { "30 ml": 185, "50 ml": 270, "100 ml": 370 } },
+      { id: 17, name: "Sauvage ", brand: "Dior", gender: "men", notes: "Berqamot · İstiot · Ənbər", img:"https://www.parfumshop.az/frontend/uploads/products/1109-christian-dior-sauvage-2015-1.webp", prices: { "30 ml": 190, "50 ml": 280, "100 ml": 390 } },
+      { id: 18, name: "Aventus", brand: "Creed", gender: "men", notes: "Ananas · Tozağacı · Palıd mamırı", img:"https://www.parfumshop.az/frontend/uploads/products/1123-creed-aventus-1.webp", prices: { "30 ml": 260, "50 ml": 380, "100 ml": 540 } },
+      { id: 19, name: "Acqua di Giò Parfum", brand: "Giorgio Armani", gender: "men", notes: "Dəniz notları · Rozmarin · Buxur", img:"https://www.parfumshop.az/frontend/uploads/products/1012-giorgio-armani-acqua-di-gi-parfum-1.webp", prices: { "30 ml": 170, "50 ml": 245, "100 ml": 340 } },
+      { id: 20, name: "Stronger With You Intensely", brand: "Emporio Armani", gender: "men", notes: "Darçın · Şabalıd · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/962-giorgio-armani-stronger-with-you-parfum-1.webp", prices: { "30 ml": 155, "50 ml": 220, "100 ml": 305 } },
+      { id: 21, name: "Pasha de Cartier", brand: "Cartier", gender: "men", notes: "Sitron · Ardıc giləmeyvəsi · Mineral", img:"https://www.parfumshop.az/frontend/uploads/products/-cartier-pasha-de-cartier-parfum-1.webp", prices: { "30 ml": 165, "50 ml": 235, "100 ml": 325 } },
+      { id: 22, name: "Le Male Le Parfum", brand: "Jean Paul Gaultier", gender: "men", notes: "Kardamon · Lavanda · İris", img:"https://www.parfumshop.az/frontend/uploads/products/968-jean-paul-gaultier-le-male-le-parfum-1.webp", prices: { "30 ml": 160, "50 ml": 225, "100 ml": 310 } },
+      { id: 23, name: "Ombré Leather Parfum", brand: "Tom Ford", gender: "men", notes: "Qara dəri · Bənövşə yarpağı · Sidr", img:"https://www.parfumshop.az/frontend/uploads/products/906-tom-ford--eau-d-ombr-leather-1.webp", prices: { "30 ml": 210, "50 ml": 300, "100 ml": 420 } },
+      { id: 24, name: "Layton", brand: "Parfums de Marly", gender: "men", notes: "Alma · Kardamon · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/699-parfums-de-marly-layton-1.webp", prices: { "30 ml": 235, "50 ml": 340, "100 ml": 470 } },
+      { id: 25, name: "Y Eau de Parfum Intense", brand: "YSL", gender: "men", notes: "Zəncəfil · Adaçayı · Paçuli", img:"https://www.parfumshop.az/frontend/uploads/products/1014-yves-saint-laurent-y-ntense-m-1.webp", prices: { "30 ml": 165, "50 ml": 235, "100 ml": 325 } },
+      { id: 26, name: "Allure Homme Sport Eau Extrême", brand: "Chanel", gender: "men", notes: "Mandarin · Nanə · Tonka paxlası", img:"https://www.parfumshop.az/frontend/uploads/products/1703-chanel-allure-sport-eau-extreme-1.webp", prices: { "30 ml": 180, "50 ml": 260, "100 ml": 360 } },
+      { id: 27, name: "Hacivat", brand: "Nishane", gender: "men", notes: "Ananas · Qreypfrut · Palıd mamırı", img:"https://www.parfumshop.az/frontend/uploads/products/453-nishane-hacivat-1.webp", prices: { "30 ml": 230, "50 ml": 335, "100 ml": 465 } },
+      { id: 28, name: "Spicebomb Extreme", brand: "Viktor&Rolf", gender: "men", notes: "Tütün · Qara istiot · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/1077-viktor-rolf--spicebomb-1.webp", prices: { "30 ml": 165, "50 ml": 230, "100 ml": 320 } },
+      { id: 29, name: "Gentlemen Reserve Privée", brand: "Givenchy", gender: "men", notes: "Viski · İris · Şabalıd", img:"https://www.parfumshop.az/frontend/uploads/products/1001-givenchy-gentleman-reserve-privee-1.webp", prices: { "30 ml": 160, "50 ml": 230, "100 ml": 315 } },
+      { id: 30, name: "Black Noir", brand: "Mancera", gender: "men", notes: "Zəfəran · Qara oud · Dəri", img:"https://www.parfumshop.az/frontend/uploads/products/281-mancera-black-noir-1.webp", prices: { "30 ml": 155, "50 ml": 225, "100 ml": 325 } },
+
+      // UNISEX (15 ətir)
+      { id: 31, name: "Baccarat Rouge 540 Extrait", brand: "Maison Francis Kurkdjian", gender: "unisex", notes: "Zəfəran · Acı badam · Ənbər", img:"https://strgimgr.b-cdn.net/sized/840/731628-fe90d491b5df535d9749eacc1215cb81.jpg?width=384&height=384&quality=90", prices: { "30 ml": 270, "50 ml": 395, "100 ml": 560 } },
+      { id: 32, name: "Santal 33", brand: "Le Labo", gender: "unisex", notes: "Səndəl ağacı · Kardamon · Papirus", img:"https://strgimgr.b-cdn.net/sized/840/778244-e2a35504cec61dba72b5e4bcc905f712.jpg?width=384&height=384&quality=90", prices: { "30 ml": 235, "50 ml": 340, "100 ml": 480 } },
+      { id: 33, name: "Lost Cherry", brand: "Tom Ford", gender: "unisex", notes: "Qara albalı · Badam · Tonka paxlası", img:"https://www.parfumshop.az/frontend/uploads/products/587-tom-ford--lost-cherry-1.webp", prices: { "30 ml": 250, "50 ml": 365, "100 ml": 510 } },
+      { id: 34, name: "Erba Pura", brand: "Xerjoff", gender: "unisex", notes: "Siciliya sitrusları · Ağ müşk · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/499-xerjoff-erba-pura-1.webp", prices: { "30 ml": 225, "50 ml": 325, "100 ml": 450 } },
+      { id: 35, name: "Museum II", brand: "Museum", gender: "unisex", notes: "Qovrulmuş şabalıd · Mixək · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/-museum-museum-ii-1.webp", prices: { "30 ml": 165, "50 ml": 235, "100 ml": 325 } },
+      { id: 36, name: "Lafayette Street", brand: "Bond no.9", gender: "unisex", notes: "Ardıc · Şam iynələri · Vanil", img:"https://www.parfumshop.az/frontend/uploads/products/-bond-no-9-lafayette-street-1.webp", prices: { "30 ml": 220, "50 ml": 315, "100 ml": 440 } },
+      { id: 37, name: "Oud Wood", brand: "Tom Ford", gender: "unisex", notes: "Oud · Gül ağacı · Kardamon", img:"https://www.parfumshop.az/frontend/uploads/products/789-tom-ford--oud-wood-1.webp", prices: { "30 ml": 240, "50 ml": 350, "100 ml": 490 } },
+      { id: 38, name: "Grand Soir", brand: "Maison Francis Kurkdjian", gender: "unisex", notes: "Benzoin · Ənbər · Tonka paxlası", img:"https://strgimgr.b-cdn.net/img/product/840/334ff490-689f-455c-8030-59052001769d.jpeg?width=384&height=384&quality=90", prices: { "30 ml": 235, "50 ml": 345, "100 ml": 480 } },
+      { id: 39, name: "Naxos", brand: "Xerjoff", gender: "unisex", notes: "Bal · Tütün yarpağı · Lavanda", img:"https://www.parfumshop.az/frontend/uploads/products/689-xerjoff-xj-1861-naxos-1.webp", prices: { "30 ml": 230, "50 ml": 335, "100 ml": 465 } },
+      { id: 40, name: "Starry Nights", brand: "Montale", gender: "unisex", notes: "Ambroksan · Armud · Müşk", img:"https://www.parfumshop.az/frontend/uploads/products/710-montale-starry-night-1.webp", prices: { "30 ml": 235, "50 ml": 340, "100 ml": 480 } },
+      { id: 41, name: "Angels' Share", brand: "Kilian", gender: "unisex", notes: "Konyak · Darçın · Palıd çəlləyi", img:"https://www.parfumshop.az/frontend/uploads/products/547-kilian-angels-share-by-kilian-1.webp", prices: { "30 ml": 245, "50 ml": 355, "100 ml": 495 } },
+      { id: 42, name: "Bois Impérial", brand: "Essential Parfums", gender: "unisex", notes: "Reyhan · Akigalawood · Vetiver", img:"https://strgimgr.b-cdn.net/sized/840/667857-cd6d4de387a1a2623de7cee8e74d38a3.jpg?width=384&height=384&quality=90", prices: { "30 ml": 145, "50 ml": 205, "100 ml": 285 } },
+      { id: 43, name: "Black Orchid Parfum", brand: "Tom Ford", gender: "unisex", notes: "Əncir yarpağı · Əncir · Ağ sidr", img:"https://www.parfumshop.az/frontend/uploads/products/3867-tom-ford--black-orchid-1.webp", prices: { "30 ml": 185, "50 ml": 265, "100 ml": 365 } },
+      { id: 44, name: "Oud Satin Mood", brand: "Maison Francis Kurkdjian", gender: "unisex", notes: "Bənövşə · Dəməşq qızılgülü · Oud", img:"https://strgimgr.b-cdn.net/sized/840/975908-bdb2821f9c88604dfa8885b122d6a5d8.jpg?width=384&height=384&quality=90", prices: { "30 ml": 260, "50 ml": 380, "100 ml": 530 } },
+      { id: 45, name: "Gold Rose Oudh", brand: "Tiziana Terenzi", gender: "unisex", notes: "Ağ ənbər · Səndəl · Müşk", img:"https://www.parfumshop.az/frontend/uploads/products/730-tiziana-terenzi-gold-rose-oudh-1.webp", prices: { "30 ml": 150, "50 ml": 215, "100 ml": 310 } }
+    ];
+
+    const GENDER_LABELS = {
+      women: "Qadın",
+      men: "Kişi",
+      unisex: "Unisex"
+    };
+
+    const NOTES = ["Vanilla", "Rose", "Oud", "Musk", "Amber", "Bergamot", "Lavender", "Cherry", "Sandalwood"];
+    const PAGE_SIZE = 12;
+
+    let activeGender = "all";
+    let searchQuery = "";
+    let visibleCount = PAGE_SIZE;
+
+    let cart = JSON.parse(localStorage.getItem("lafume_cart") || "[]");
+    let selectedNotes = [
+      { name: "Vanilla", pct: 50 },
+      { name: "Bergamot", pct: 50 }
+    ];
+
+    const gridEl = document.getElementById("perfume-grid");
+    const cartCountEl = document.getElementById("cart-count");
+    const counterEl = document.getElementById("catalog-counter");
+    const loadMoreWrap = document.getElementById("load-more-wrap");
+    const loadMoreBtn = document.getElementById("load-more-btn");
+
+    function saveCart() {
+      localStorage.setItem("lafume_cart", JSON.stringify(cart));
+      cartCountEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function addToCart(item) {
+      const found = cart.find(c => c.title === item.title);
+      if (found) found.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveCart();
+    }
+
+    function getFilteredPerfumes() {
+      return PERFUMES.filter(p => {
+        const matchesGender = activeGender === "all" || p.gender === activeGender;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.notes.toLowerCase().includes(q);
+        return matchesGender && matchesQuery;
+      });
+    }
+
+    function renderCatalog() {
+      const filtered = getFilteredPerfumes();
+      const list = filtered.slice(0, visibleCount);
+
+      counterEl.textContent = `${filtered.length} ətirdən ${list.length} göstərilir`;
+
+      if (!list.length) {
+        gridEl.innerHTML = `<p class="muted" style="grid-column: 1/-1; text-align:center; padding: 30px 0;">Axtarışa uyğun ətir tapılmadı.</p>`;
+        loadMoreWrap.style.display = "none";
+        return;
+      }
+
+      gridEl.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="badge-gender">${GENDER_LABELS[p.gender]}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-brand">${p.brand}</span>
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-notes">${p.notes}</p>
+            <div class="card-foot">
+              <select class="vol-sel">
+                ${Object.entries(p.prices).map(([vol, pr]) => `<option value="${vol}|${pr}" ${vol === "50 ml" ? "selected" : ""}>${vol} — ${pr} ₼</option>`).join("")}
+              </select>
+              <button class="btn btn-dark add-btn">Səbətə at</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      gridEl.querySelectorAll(".card").forEach((card, idx) => {
+        const item = list[idx];
+        card.querySelector(".add-btn").addEventListener("click", () => {
+          const [vol, pr] = card.querySelector(".vol-sel").value.split("|");
+          addToCart({ title: `${item.name} (${vol})`, price: Number(pr) });
+        });
+      });
+
+      if (visibleCount < filtered.length) {
+        loadMoreWrap.style.display = "block";
+        loadMoreBtn.textContent = `Daha çox göstər (${filtered.length - visibleCount} qalıb)`;
+      } else {
+        loadMoreWrap.style.display = "none";
+      }
+    }
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderCatalog();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      visibleCount = PAGE_SIZE;
+      renderCatalog();
+    });
+
+    function renderStudio() {
+      const notesWrap = document.getElementById("notes-list");
+      const slidersWrap = document.getElementById("blend-sliders");
+      const sumEl = document.getElementById("pct-sum");
+      const nameInput = document.getElementById("custom-name");
+      const volSelect = document.getElementById("custom-vol");
+      const previewTitle = document.getElementById("preview-title");
+      const previewNotes = document.getElementById("preview-notes");
+      const previewPrice = document.getElementById("preview-price");
+
+      notesWrap.innerHTML = NOTES.map(n => {
+        const active = selectedNotes.some(s => s.name === n);
+        return `<button type="button" class="note-chip ${active ? "active" : ""}" data-note="${n}">${n}</button>`;
+      }).join("");
+
+      notesWrap.querySelectorAll(".note-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = btn.dataset.note;
+          const idx = selectedNotes.findIndex(s => s.name === n);
+          if (idx > -1) {
+            if (selectedNotes.length > 1) selectedNotes.splice(idx, 1);
+          } else if (selectedNotes.length < 4) {
+            selectedNotes.push({ name: n, pct: 0 });
+          }
+          renderStudio();
+        });
+      });
+
+      const sum = selectedNotes.reduce((a, b) => a + b.pct, 0);
+      sumEl.textContent = sum;
+      sumEl.style.color = sum === 100 ? "green" : "#b42318";
+
+      slidersWrap.innerHTML = selectedNotes.map((s, i) => `
+        <div class="slider-row">
+          <span>${s.name}</span>
+          <input type="range" min="0" max="100" step="5" value="${s.pct}" data-idx="${i}" />
+          <strong>${s.pct}%</strong>
+        </div>
+      `).join("");
+
+      slidersWrap.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          selectedNotes[inp.dataset.idx].pct = Number(inp.value);
+          renderStudio();
+        });
+      });
+
+      const updatePreview = () => {
+        previewTitle.textContent = nameInput.value || "Your Scent";
+        previewNotes.textContent = selectedNotes.map(s => `${s.name} ${s.pct}%`).join(" · ");
+        previewPrice.textContent = volSelect.selectedOptions[0].dataset.price;
+      };
+
+      nameInput.oninput = updatePreview;
+      volSelect.onchange = updatePreview;
+      updatePreview();
+
+      document.getElementById("add-custom-cart").onclick = () => {
+        if (selectedNotes.reduce((a, b) => a + b.pct, 0) !== 100) {
+          alert("Qarışımın cəmi 100% olmalıdır!");
+          return;
+        }
+        addToCart({
+          title: `Bespoke "${nameInput.value || "My Scent"}" (${volSelect.value})`,
+          price: Number(volSelect.selectedOptions[0].dataset.price)
+        });
+      };
+    }
+
+    document.querySelectorAll("#gender-tabs .tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#gender-tabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeGender = btn.dataset.gender;
+        visibleCount = PAGE_SIZE;
+        renderCatalog();
+      });
+    });
+
+    const modal = document.getElementById("cart-modal");
+    document.getElementById("open-cart").onclick = () => {
+      const list = document.getElementById("cart-list");
+      list.innerHTML = cart.length
+        ? cart.map((c, i) => `<div class="cart-row"><span>${c.title} × ${c.qty}</span><div><strong>${c.price * c.qty} ₼</strong> <button data-del="${i}">✕</button></div></div>`).join("")
+        : `<p class="muted">Səbət boşdur.</p>`;
+      list.querySelectorAll("[data-del]").forEach(b => {
+        b.onclick = () => { cart.splice(b.dataset.del, 1); saveCart(); document.getElementById("open-cart").click(); };
+      });
+      document.getElementById("cart-total").textContent = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      modal.classList.add("open");
+    };
+
+    document.getElementById("close-cart").onclick = () => modal.classList.remove("open");
+    document.getElementById("checkout-btn").onclick = () => {
+      if (!cart.length) return;
+      alert("Sifariş (Demo rejimində) qəbul edildi!");
+      cart = [];
+      saveCart();
+      modal.classList.remove("open");
+    };
+
+    saveCart();
+    renderCatalog();
+    renderStudio();
+  </script>
+
+  <!-- ================= DAXİL OL / QEYDİYYAT (əlavə edilən hissə) ================= -->
+  <script>
+  (function () {
+    const USERS_KEY = "lafume_users";
+    const SESSION_KEY = "lafume_session";
+
+    const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    async function hash(str) {
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch { return btoa(unescape(encodeURIComponent(str))); }
+    }
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .auth-btn{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:9px 16px;border-radius:6px;font-size:.85rem;cursor:pointer}
+      .auth-btn:hover{background:var(--ink);color:#fff}
+      .nav-actions{display:flex;align-items:center;gap:10px}
+      .auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+      .auth-tabs .tab{flex:1;text-align:center}
+      .auth-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:.85rem;color:var(--muted)}
+      .auth-field input{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:.9rem;color:var(--ink);outline:none}
+      .auth-field input:focus{border-color:var(--gold)}
+      .auth-msg{min-height:20px;font-size:.82rem;margin-bottom:10px;color:#b42318}
+      .auth-msg.ok{color:green}
+      .auth-profile{text-align:center;padding:10px 0}
+      .auth-profile h3{font-size:1.6rem;margin-bottom:4px}
+    `;
+    document.head.appendChild(style);
+
+    const cartBtn = document.getElementById("open-cart");
+    const wrap = document.createElement("div");
+    wrap.className = "nav-actions";
+    cartBtn.parentNode.insertBefore(wrap, cartBtn);
+    const authBtn = document.createElement("button");
+    authBtn.className = "auth-btn";
+    authBtn.id = "auth-btn";
+    wrap.appendChild(authBtn);
+    wrap.appendChild(cartBtn);
+
+    const authModal = document.createElement("div");
+    authModal.className = "modal";
+    authModal.id = "auth-modal";
+    authModal.innerHTML = `
+      <div class="modal-card">
+        <div class="modal-head"><h3>Hesabım</h3><button id="auth-close">✕</button></div>
+
+        <div id="auth-guest">
+          <div class="auth-tabs">
+            <button class="tab active" data-mode="login">Daxil ol</button>
+            <button class="tab" data-mode="register">Qeydiyyat</button>
+          </div>
+          <div class="auth-field" id="f-name" style="display:none"><label>Ad və soyad</label><input id="a-name" type="text" autocomplete="name" /></div>
+          <div class="auth-field"><label>E-poçt</label><input id="a-email" type="email" autocomplete="email" /></div>
+          <div class="auth-field"><label>Parol</label><input id="a-pass" type="password" autocomplete="current-password" /></div>
+          <div class="auth-field" id="f-pass2" style="display:none"><label>Parolu təkrarla</label><input id="a-pass2" type="password" autocomplete="new-password" /></div>
+          <div class="auth-msg" id="auth-msg"></div>
+          <button class="btn btn-dark" id="auth-submit" style="width:100%">Daxil ol</button>
+        </div>
+
+        <div id="auth-user" style="display:none">
+          <div class="auth-profile">
+            <small class="eyebrow">LAFUME</small>
+            <h3 id="u-name"></h3>
+            <p class="muted" id="u-email"></p>
+          </div>
+          <button class="btn btn-outline" id="auth-logout" style="width:100%;margin-top:10px">Çıxış</button>
+        </div>
+      </div>`;
+    document.body.appendChild(authModal);
+
+    const $ = id => document.getElementById(id);
+    let mode = "login";
+
+    function setMsg(text, ok) {
+      $("auth-msg").textContent = text || "";
+      $("auth-msg").className = "auth-msg" + (ok ? " ok" : "");
+    }
+
+    function setMode(m) {
+      mode = m;
+      authModal.querySelectorAll(".auth-tabs .tab").forEach(t => t.classList.toggle("active", t.dataset.mode === m));
+      $("f-name").style.display = $("f-pass2").style.display = m === "register" ? "flex" : "none";
+      $("auth-submit").textContent = m === "register" ? "Qeydiyyatdan keç" : "Daxil ol";
+      $("a-pass").autocomplete = m === "register" ? "new-password" : "current-password";
+      setMsg("");
+    }
+
+    function refresh() {
+      const session = load(SESSION_KEY, null);
+      $("auth-guest").style.display = session ? "none" : "block";
+      $("auth-user").style.display = session ? "block" : "none";
+      if (session) {
+        $("u-name").textContent = session.name;
+        $("u-email").textContent = session.email;
+        authBtn.textContent = "👤 " + session.name.split(" ")[0];
+      } else {
+        authBtn.textContent = "Daxil ol";
+      }
+    }
+
+    const openAuth = () => { refresh(); authModal.classList.add("open"); };
+    const closeAuth = () => authModal.classList.remove("open");
+
+    authBtn.addEventListener("click", openAuth);
+    $("auth-close").addEventListener("click", closeAuth);
+    authModal.addEventListener("click", e => { if (e.target === authModal) closeAuth(); });
+    authModal.querySelectorAll(".auth-tabs .tab").forEach(t => t.addEventListener("click", () => setMode(t.dataset.mode)));
+
+    $("auth-submit").addEventListener("click", async () => {
+      const email = $("a-email").value.trim().toLowerCase();
+      const pass = $("a-pass").value;
+      const users = load(USERS_KEY, []);
+
+      if (!/^\S+@\S+\.\S+$/.test(email)) return setMsg("Düzgün e-poçt daxil edin.");
+      if (pass.length < 6) return setMsg("Parol ən azı 6 simvol olmalıdır.");
+
+      if (mode === "register") {
+        const name = $("a-name").value.trim();
+        if (name.length < 2) return setMsg("Adınızı daxil edin.");
+        if (pass !== $("a-pass2").value) return setMsg("Parollar uyğun gəlmir.");
+        if (users.some(u => u.email === email)) return setMsg("Bu e-poçt artıq qeydiyyatdadır.");
+        users.push({ name, email, passHash: await hash(pass), createdAt: Date.now() });
+        save(USERS_KEY, users);
+        save(SESSION_KEY, { name, email });
+      } else {
+        const user = users.find(u => u.email === email);
+        if (!user || user.passHash !== await hash(pass)) return setMsg("E-poçt və ya parol yanlışdır.");
+        save(SESSION_KEY, { name: user.name, email: user.email });
+      }
+
+      ["a-name", "a-email", "a-pass", "a-pass2"].forEach(id => $(id).value = "");
+      setMsg("");
+      refresh();
+      closeAuth();
+    });
+
+    $("auth-logout").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      refresh();
+      closeAuth();
+    });
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAuth(); });
+
+    window.LafumeAuth = { currentUser: () => load(SESSION_KEY, null), open: openAuth };
+
+    refresh();
+  })();
+  </script>
+
+  <!-- ================= YENİ ƏLAVƏLƏR: WhatsApp sifariş, mobil menyu, toast, səbət +/−, detal modalı, avto-balans ================= -->
+  <script>
+/* LAFUME əlavələri */
+(function () {
+  // ⚠️ Öz WhatsApp nömrənizi yazın (ölkə kodu ilə, + və boşluq olmadan)
+  const WHATSAPP_NUMBER = "994501234567";
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cartTotal = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  /* ---------- CSS ---------- */
+  const css = document.createElement("style");
+  css.textContent = `
+    .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .cart-row{gap:10px}
+    .cart-title{flex:1}
+    .cart-row .qty{display:flex;align-items:center;gap:8px}
+    .cart-row .qty button{color:var(--ink);background:var(--surface);border:1px solid var(--line);width:26px;height:26px;border-radius:50%;line-height:1}
+
+    .card-img-wrap,.card-title{cursor:pointer}
+    .detail img{width:100%;height:300px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .detail-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+    .detail-notes div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+    .detail-notes small{display:block;color:var(--gold);font-size:.7rem;margin-bottom:3px}
+    .detail-foot{display:flex;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+    .detail-foot select{flex:1;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+
+    .burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:1rem;cursor:pointer;color:var(--ink)}
+    @media (max-width:780px){
+      .burger{display:block}
+      .nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px}
+      .nav.open a{padding:13px 0;border-top:1px solid var(--line)}
+      .nav.open a:first-child{border-top:none}
+    }
+  `;
+  document.head.appendChild(css);
+
+  /* ---------- 1. Toast bildirişi ---------- */
+  const toastEl = document.createElement("div");
+  toastEl.className = "toast";
+  document.body.appendChild(toastEl);
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+  const origAdd = window.addToCart;
+  window.addToCart = function (item) {
+    origAdd(item);
+    toast("✓ Səbətə əlavə olundu: " + item.title);
+  };
+
+  /* ---------- 2. Səbət: +/− düymələri ---------- */
+  function renderCart() {
+    $("cart-list").innerHTML = cart.length
+      ? cart.map((c, i) => `
+          <div class="cart-row">
+            <span class="cart-title">${esc(c.title)}</span>
+            <div class="qty">
+              <button data-q="${i}" data-d="-1" aria-label="Azalt">−</button>
+              <span>${c.qty}</span>
+              <button data-q="${i}" data-d="1" aria-label="Artır">+</button>
+            </div>
+            <strong>${c.price * c.qty} ₼</strong>
+            <button data-del="${i}" aria-label="Sil">✕</button>
+          </div>`).join("")
+      : `<p class="muted">Səbət boşdur.</p>`;
+    $("cart-total").textContent = cartTotal();
+  }
+
+  $("cart-list").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.del !== undefined) {
+      cart.splice(+b.dataset.del, 1);
+    } else if (b.dataset.q !== undefined) {
+      const it = cart[+b.dataset.q];
+      it.qty += +b.dataset.d;
+      if (it.qty < 1) cart.splice(+b.dataset.q, 1);
+    } else return;
+    saveCart();
+    renderCart();
+  });
+
+  $("open-cart").onclick = () => { renderCart(); $("cart-modal").classList.add("open"); };
+  $("cart-modal").addEventListener("click", e => { if (e.target.id === "cart-modal") e.target.classList.remove("open"); });
+
+  /* ---------- 3. WhatsApp ilə sifariş ---------- */
+  $("checkout-btn").textContent = "WhatsApp ilə sifariş et";
+  $("checkout-btn").onclick = () => {
+    if (!cart.length) return toast("Səbət boşdur");
+    const user = window.LafumeAuth && window.LafumeAuth.currentUser();
+    const lines = cart.map((c, i) => `${i + 1}. ${c.title} × ${c.qty} — ${c.price * c.qty} ₼`);
+    const text = [
+      "Salam! LAFUME-dən sifariş vermək istəyirəm:", "",
+      ...lines, "",
+      `Cəmi: ${cartTotal()} ₼`,
+      user ? `Ad: ${user.name}` : ""
+    ].join("\n");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    $("cart-modal").classList.remove("open");
+    toast("WhatsApp açılır — mesajı göndərməyi unutmayın");
+  };
+
+  /* ---------- 4. Mobil menyu ---------- */
+  const nav = document.querySelector(".nav");
+  const burger = document.createElement("button");
+  burger.className = "burger";
+  burger.setAttribute("aria-label", "Menyu");
+  burger.textContent = "☰";
+  (document.querySelector(".nav-actions") || $("open-cart").parentNode).appendChild(burger);
+  const closeNav = () => { nav.classList.remove("open"); burger.textContent = "☰"; };
+  burger.onclick = () => {
+    nav.classList.toggle("open");
+    burger.textContent = nav.classList.contains("open") ? "✕" : "☰";
+  };
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+
+  /* ---------- 5. Ətir detal modalı ---------- */
+  const dm = document.createElement("div");
+  dm.className = "modal";
+  document.body.appendChild(dm);
+  const closeDetail = () => dm.classList.remove("open");
+
+  function openDetail(p) {
+    const parts = p.notes.split("·").map(s => s.trim());
+    const labels = ["Üst not", "Orta not", "Baza not"];
+    dm.innerHTML = `
+      <div class="modal-card detail">
+        <div class="modal-head"><h3>${esc(p.name)}</h3><button data-close aria-label="Bağla">✕</button></div>
+        <img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'" />
+        <span class="card-brand">${esc(p.brand)} · ${GENDER_LABELS[p.gender]}</span>
+        <div class="detail-notes">
+          ${parts.map((n, i) => `<div><small>${labels[i] || "Not"}</small><span>${esc(n)}</span></div>`).join("")}
+        </div>
+        <div class="detail-foot">
+          <select>${Object.entries(p.prices).map(([v, pr]) => `<option value="${v}|${pr}" ${v === "50 ml" ? "selected" : ""}>${v} — ${pr} ₼</option>`).join("")}</select>
+          <button class="btn btn-dark" data-add>Səbətə at</button>
+        </div>
+      </div>`;
+    dm.classList.add("open");
+    dm.querySelector("[data-add]").onclick = () => {
+      const [vol, pr] = dm.querySelector("select").value.split("|");
+      window.addToCart({ title: `${p.name} (${vol})`, price: Number(pr) });
+    };
+  }
+  dm.addEventListener("click", e => { if (e.target === dm || e.target.closest("[data-close]")) closeDetail(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
+
+  const grid = $("perfume-grid");
+  grid.addEventListener("click", e => {
+    if (!e.target.closest(".card-img-wrap, .card-title")) return;
+    const card = e.target.closest(".card");
+    const p = getFilteredPerfumes().slice(0, visibleCount)[[...grid.children].indexOf(card)];
+    if (p) openDetail(p);
+  });
+
+  /* ---------- 6. Yaradıcı bölmə: avtomatik balanslaşdırma ---------- */
+  const STEP = 5;
+
+  // total-ı çəkilərə görə STEP-in mislləri ilə bölür (cəm həmişə dəqiq total olur)
+  function distribute(total, weights) {
+    const units = total / STEP;
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const raw = weights.map(w => (sum ? (w / sum) * units : units / weights.length));
+    const base = raw.map(Math.floor);
+    const rest = units - base.reduce((a, b) => a + b, 0);
+    raw.map((r, i) => [r - base[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => base[i]++);
+    return base.map(u => u * STEP);
+  }
+
+  function rebalance(idx, value) {
+    const others = selectedNotes.map((_, i) => i).filter(i => i !== idx);
+    if (!others.length) { selectedNotes[idx].pct = 100; return; }
+    selectedNotes[idx].pct = value;
+    const res = distribute(100 - value, others.map(i => selectedNotes[i].pct));
+    others.forEach((i, k) => { selectedNotes[i].pct = res[k]; });
+  }
+
+  // Slayderləri yenidən qurmadan yeniləyir (sürüşdürmə kəsilmir)
+  function syncSliders() {
+    $("blend-sliders").querySelectorAll(".slider-row").forEach((row, i) => {
+      row.querySelector("input").value = selectedNotes[i].pct;
+      row.querySelector("strong").textContent = selectedNotes[i].pct + "%";
+    });
+    const sum = selectedNotes.reduce((a, b) => a + b.pct, 0);
+    $("pct-sum").textContent = sum;
+    $("pct-sum").style.color = sum === 100 ? "green" : "#b42318";
+    $("preview-notes").textContent = selectedNotes.map(s => `${s.name} ${s.pct}%`).join(" · ");
+  }
+
+  const origStudio = window.renderStudio;
+  window.renderStudio = function () {
+    origStudio();
+    if (selectedNotes.reduce((a, b) => a + b.pct, 0) !== 100) {
+      const r = distribute(100, selectedNotes.map(s => s.pct));
+      selectedNotes.forEach((s, i) => { s.pct = r[i]; });
+      origStudio();
+    }
+    // köhnə dinləyiciləri təmizlə və yenisini qoş
+    $("blend-sliders").querySelectorAll("input").forEach(inp => {
+      const fresh = inp.cloneNode(true);
+      inp.replaceWith(fresh);
+      fresh.addEventListener("input", () => {
+        rebalance(+fresh.dataset.idx, +fresh.value);
+        syncSliders();
+      });
+    });
+  };
+  window.renderStudio();
+})();
+
+  </script>
+</body>
+</html>
